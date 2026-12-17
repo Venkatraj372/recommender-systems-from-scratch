@@ -1,0 +1,270 @@
+{
+  "data": {
+    "users": 6040,
+    "movies": 3706,
+    "train_interactions": 994169,
+    "test": "each user's most recent movie, ranked against every movie they haven't seen"
+  },
+  "models": {
+    "Random": {
+      "hit_rate@10": 0.0031,
+      "ndcg@10": 0.0012,
+      "coverage": 0.9576,
+      "share_from_top_1pct_movies": 0.0059,
+      "avg_popularity_rank": 1912.2,
+      "train_seconds": 0.0,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0019,
+        "light (<50 movies)": 0.005,
+        "medium (50-199)": 0.0026
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.0025,
+        "top 1% (blockbusters)": 0.0024,
+        "top 1-10%": 0.0044
+      }
+    },
+    "Popularity": {
+      "hit_rate@10": 0.0353,
+      "ndcg@10": 0.0174,
+      "coverage": 0.0534,
+      "share_from_top_1pct_movies": 0.9362,
+      "avg_popularity_rank": 12.9,
+      "train_seconds": 0.0,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0342,
+        "light (<50 movies)": 0.0402,
+        "medium (50-199)": 0.0326
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.0,
+        "top 1% (blockbusters)": 0.4951,
+        "top 1-10%": 0.0049
+      }
+    },
+    "MF on star ratings": {
+      "hit_rate@10": 0.02,
+      "ndcg@10": 0.0091,
+      "coverage": 0.2035,
+      "share_from_top_1pct_movies": 0.2032,
+      "avg_popularity_rank": 1374.3,
+      "train_seconds": 2.7,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0209,
+        "light (<50 movies)": 0.0234,
+        "medium (50-199)": 0.0172
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.0042,
+        "top 1% (blockbusters)": 0.1195,
+        "top 1-10%": 0.0281
+      },
+      "test_rmse": 0.9061,
+      "global_mean_rmse": 1.1682
+    },
+    "Item-kNN": {
+      "hit_rate@10": 0.0639,
+      "ndcg@10": 0.0322,
+      "coverage": 0.1759,
+      "share_from_top_1pct_movies": 0.5336,
+      "avg_popularity_rank": 102.2,
+      "train_seconds": 1.0,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0342,
+        "light (<50 movies)": 0.1049,
+        "medium (50-199)": 0.054
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.0075,
+        "top 1% (blockbusters)": 0.4805,
+        "top 1-10%": 0.0798
+      }
+    },
+    "Implicit ALS": {
+      "hit_rate@10": 0.0884,
+      "ndcg@10": 0.0449,
+      "coverage": 0.4137,
+      "share_from_top_1pct_movies": 0.2042,
+      "avg_popularity_rank": 257.3,
+      "train_seconds": 34.6,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0431,
+        "light (<50 movies)": 0.1601,
+        "medium (50-199)": 0.0671
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.0292,
+        "top 1% (blockbusters)": 0.3341,
+        "top 1-10%": 0.1439
+      }
+    },
+    "EASE": {
+      "hit_rate@10": 0.099,
+      "ndcg@10": 0.0486,
+      "coverage": 0.3756,
+      "share_from_top_1pct_movies": 0.2596,
+      "avg_popularity_rank": 206.0,
+      "train_seconds": 3.1,
+      "hit_rate_by_user_activity": {
+        "heavy (200+)": 0.0482,
+        "light (<50 movies)": 0.1735,
+        "medium (50-199)": 0.0791
+      },
+      "hit_rate_by_target_popularity": {
+        "long tail (other 90%)": 0.028,
+        "top 1% (blockbusters)": 0.4024,
+        "top 1-10%": 0.1636
+      }
+    }
+  },
+  "test_targets": {
+    "share_blockbusters": 0.0679,
+    "share_long_tail": 0.5962,
+    "users_by_activity": {
+      "heavy (200+)": 1578,
+      "light (<50 movies)": 1793,
+      "medium (50-199)": 2669
+    }
+  },
+  "similar_movies_ease": {
+    "Toy Story (1995)": [
+      "Toy Story 2 (1999)",
+      "Bug's Life, A (1998)",
+      "Aladdin (1992)",
+      "Babe (1995)",
+      "Groundhog Day (1993)"
+    ],
+    "Godfather, The (1972)": [
+      "Godfather: Part II, The (1974)",
+      "Godfather: Part III, The (1990)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "One Flew Over the Cuckoo's Nest (1975)",
+      "Casablanca (1942)"
+    ],
+    "Matrix, The (1999)": [
+      "Terminator 2: Judgment Day (1991)",
+      "Saving Private Ryan (1998)",
+      "Jurassic Park (1993)",
+      "Fugitive, The (1993)",
+      "Fifth Element, The (1997)"
+    ],
+    "Titanic (1997)": [
+      "Jerry Maguire (1996)",
+      "American Beauty (1999)",
+      "English Patient, The (1996)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Dances with Wolves (1990)"
+    ],
+    "Silence of the Lambs, The (1991)": [
+      "Fargo (1996)",
+      "Shawshank Redemption, The (1994)",
+      "Schindler's List (1993)",
+      "Sixth Sense, The (1999)",
+      "American Beauty (1999)"
+    ]
+  },
+  "example_users": [
+    {
+      "user": 0,
+      "recently_watched": [
+        "Hunchback of Notre Dame, The (1996)",
+        "Antz (1998)",
+        "Bug's Life, A (1998)",
+        "Hercules (1997)",
+        "Mulan (1998)"
+      ],
+      "next_movie_actually_watched": "Pocahontas (1995)",
+      "recommendations": {
+        "Popularity": [
+          "American Beauty (1999)",
+          "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "Star Wars: Episode VI - Return of the Jedi (1983)",
+          "Jurassic Park (1993)",
+          "Terminator 2: Judgment Day (1991)"
+        ],
+        "MF on star ratings": [
+          "Song of Freedom (1936)",
+          "Apple, The (Sib) (1998)",
+          "Mamma Roma (1962)",
+          "Godfather, The (1972)",
+          "Sanjuro (1962)"
+        ],
+        "EASE": [
+          "Lion King, The (1994)",
+          "Shawshank Redemption, The (1994)",
+          "Wrong Trousers, The (1993)",
+          "Babe (1995)",
+          "Sleeping Beauty (1959)"
+        ]
+      }
+    },
+    {
+      "user": 1,
+      "recently_watched": [
+        "Snake Eyes (1998)",
+        "Broken Arrow (1996)",
+        "Cliffhanger (1993)",
+        "Lost World: Jurassic Park, The (1997)",
+        "Jackal, The (1997)"
+      ],
+      "next_movie_actually_watched": "Armageddon (1998)",
+      "recommendations": {
+        "Popularity": [
+          "Star Wars: Episode IV - A New Hope (1977)",
+          "Back to the Future (1985)",
+          "Men in Black (1997)",
+          "Fargo (1996)",
+          "Sixth Sense, The (1999)"
+        ],
+        "MF on star ratings": [
+          "Schindler's List (1993)",
+          "It's a Wonderful Life (1946)",
+          "Song of Freedom (1936)",
+          "Titanic (1997)",
+          "Sound of Music, The (1965)"
+        ],
+        "EASE": [
+          "Rock, The (1996)",
+          "Men in Black (1997)",
+          "Schindler's List (1993)",
+          "Speed (1994)",
+          "Air Force One (1997)"
+        ]
+      }
+    },
+    {
+      "user": 9,
+      "recently_watched": [
+        "Citizen Kane (1941)",
+        "Good Will Hunting (1997)",
+        "High Noon (1952)",
+        "Godfather: Part II, The (1974)",
+        "Trekkies (1997)"
+      ],
+      "next_movie_actually_watched": "Hero (1992)",
+      "recommendations": {
+        "Popularity": [
+          "Saving Private Ryan (1998)",
+          "Silence of the Lambs, The (1991)",
+          "Fargo (1996)",
+          "Pulp Fiction (1994)",
+          "Total Recall (1990)"
+        ],
+        "MF on star ratings": [
+          "Song of Freedom (1936)",
+          "Firelight (1997)",
+          "Mamma Roma (1962)",
+          "Apple, The (Sib) (1998)",
+          "Lamerica (1994)"
+        ],
+        "EASE": [
+          "Babe (1995)",
+          "Fifth Element, The (1997)",
+          "Mrs. Doubtfire (1993)",
+          "Ladyhawke (1985)",
+          "Dave (1993)"
+        ]
+      }
+    }
+  ]
+}
